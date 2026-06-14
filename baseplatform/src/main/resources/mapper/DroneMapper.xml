@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.md.basePlatform.repository.DroneMapper">
+
+    <resultMap id="DroneResultMap" type="com.md.basePlatform.domain.Drone">
+        <id column="id" property="id"/>
+        <result column="drone_code" property="droneCode"/>
+        <result column="name" property="name"/>
+        <result column="model" property="model"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="purchase_date" property="purchaseDate"/>
+        <result column="weight_kg" property="weightKg"/>
+        <result column="max_flight_time_minutes" property="maxFlightTimeMinutes"/>
+        <result column="max_altitude_meters" property="maxAltitudeMeters"/>
+        <result column="max_speed_kmh" property="maxSpeedKmh"/>
+        <result column="status" property="status"/>
+        <result column="battery_capacity_wh" property="batteryCapacityWh"/>
+        <result column="payload_capacity_kg" property="payloadCapacityKg"/>
+        <result column="gps_enabled" property="gpsEnabled"/>
+        <result column="camera_resolution" property="cameraResolution"/>
+        <result column="controller_type" property="controllerType"/>
+        <result column="last_maintenance_date" property="lastMaintenanceDate"/>
+        <result column="remarks" property="remarks"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseColumnList">
+        id, drone_code, name, model, manufacturer, purchase_date, weight_kg,
+        max_flight_time_minutes, max_altitude_meters, max_speed_kmh, status,
+        battery_capacity_wh, payload_capacity_kg, gps_enabled, camera_resolution,
+        controller_type, last_maintenance_date, remarks, create_time, update_time
+    </sql>
+
+    <select id="findAll" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumnList"/> FROM drone ORDER BY create_time DESC
+    </select>
+
+    <select id="findById" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumnList"/> FROM drone WHERE id = #{id}
+    </select>
+
+    <select id="findByDroneCode" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumnList"/> FROM drone WHERE drone_code = #{droneCode}
+    </select>
+
+    <select id="search" resultMap="DroneResultMap">
+        SELECT <include refid="BaseColumnList"/> FROM drone
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%') 
+                     OR drone_code LIKE CONCAT('%', #{keyword}, '%') 
+                     OR model LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.md.basePlatform.domain.Drone" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO drone (
+            drone_code, name, model, manufacturer, purchase_date, weight_kg,
+            max_flight_time_minutes, max_altitude_meters, max_speed_kmh, status,
+            battery_capacity_wh, payload_capacity_kg, gps_enabled, camera_resolution,
+            controller_type, last_maintenance_date, remarks, create_time, update_time
+        ) VALUES (
+            #{droneCode}, #{name}, #{model}, #{manufacturer}, #{purchaseDate}, #{weightKg},
+            #{maxFlightTimeMinutes}, #{maxAltitudeMeters}, #{maxSpeedKmh}, #{status},
+            #{batteryCapacityWh}, #{payloadCapacityKg}, #{gpsEnabled}, #{cameraResolution},
+            #{controllerType}, #{lastMaintenanceDate}, #{remarks}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        )
+    </insert>
+
+    <update id="update" parameterType="com.md.basePlatform.domain.Drone">
+        UPDATE drone
+        <set>
+            drone_code = #{droneCode},
+            name = #{name},
+            model = #{model},
+            manufacturer = #{manufacturer},
+            purchase_date = #{purchaseDate},
+            weight_kg = #{weightKg},
+            max_flight_time_minutes = #{maxFlightTimeMinutes},
+            max_altitude_meters = #{maxAltitudeMeters},
+            max_speed_kmh = #{maxSpeedKmh},
+            status = #{status},
+            battery_capacity_wh = #{batteryCapacityWh},
+            payload_capacity_kg = #{payloadCapacityKg},
+            gps_enabled = #{gpsEnabled},
+            camera_resolution = #{cameraResolution},
+            controller_type = #{controllerType},
+            last_maintenance_date = #{lastMaintenanceDate},
+            remarks = #{remarks},
+            update_time = CURRENT_TIMESTAMP
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM drone WHERE id = #{id}
+    </delete>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM drone
+    </select>
+
+</mapper>

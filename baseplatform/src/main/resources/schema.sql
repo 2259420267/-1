@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS drone (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    drone_code VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    model VARCHAR(50) NOT NULL,
+    manufacturer VARCHAR(100),
+    purchase_date DATE,
+    weight_kg DECIMAL(10,2),
+    max_flight_time_minutes INTEGER,
+    max_altitude_meters INTEGER,
+    max_speed_kmh DECIMAL(10,2),
+    status VARCHAR(20) DEFAULT 'AVAILABLE',
+    battery_capacity_wh INTEGER,
+    payload_capacity_kg DECIMAL(10,2),
+    gps_enabled BOOLEAN DEFAULT 1,
+    camera_resolution VARCHAR(50),
+    controller_type VARCHAR(50),
+    last_maintenance_date DATE,
+    remarks TEXT,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

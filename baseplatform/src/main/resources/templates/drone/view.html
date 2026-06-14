@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>无人机详情</title>
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/">无人机管理系统</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">无人机详情</h3>
+                </div>
+                <div class="panel-body">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th class="col-md-3">无人机编号</th>
+                            <td th:text="${drone.droneCode}"></td>
+                        </tr>
+                        <tr>
+                            <th>名称</th>
+                            <td th:text="${drone.name}"></td>
+                        </tr>
+                        <tr>
+                            <th>型号</th>
+                            <td th:text="${drone.model}"></td>
+                        </tr>
+                        <tr>
+                            <th>厂商</th>
+                            <td th:text="${drone.manufacturer}"></td>
+                        </tr>
+                        <tr>
+                            <th>状态</th>
+                            <td>
+                                <span class="label label-success" th:if="${drone.status == 'AVAILABLE'}">可用</span>
+                                <span class="label label-primary" th:if="${drone.status == 'IN_FLIGHT'}">飞行中</span>
+                                <span class="label label-warning" th:if="${drone.status == 'MAINTENANCE'}">维护中</span>
+                                <span class="label label-info" th:if="${drone.status == 'CHARGING'}">充电中</span>
+                                <span class="label label-default" th:if="${drone.status == 'RETIRED'}">已退役</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>购买日期</th>
+                            <td th:text="${drone.purchaseDate}"></td>
+                        </tr>
+                        <tr>
+                            <th>重量(kg)</th>
+                            <td th:text="${drone.weightKg}"></td>
+                        </tr>
+                        <tr>
+                            <th>最大飞行时间(分钟)</th>
+                            <td th:text="${drone.maxFlightTimeMinutes}"></td>
+                        </tr>
+                        <tr>
+                            <th>最大飞行高度(米)</th>
+                            <td th:text="${drone.maxAltitudeMeters}"></td>
+                        </tr>
+                        <tr>
+                            <th>最大速度(km/h)</th>
+                            <td th:text="${drone.maxSpeedKmh}"></td>
+                        </tr>
+                        <tr>
+                            <th>电池容量(Wh)</th>
+                            <td th:text="${drone.batteryCapacityWh}"></td>
+                        </tr>
+                        <tr>
+                            <th>载重能力(kg)</th>
+                            <td th:text="${drone.payloadCapacityKg}"></td>
+                        </tr>
+                        <tr>
+                            <th>GPS定位</th>
+                            <td th:text="${drone.gpsEnabled} ? '启用' : '禁用'"></td>
+                        </tr>
+                        <tr>
+                            <th>摄像头分辨率</th>
+                            <td th:text="${drone.cameraResolution}"></td>
+                        </tr>
+                        <tr>
+                            <th>控制器类型</th>
+                            <td th:text="${drone.controllerType}"></td>
+                        </tr>
+                        <tr>
+                            <th>上次维护日期</th>
+                            <td th:text="${drone.lastMaintenanceDate}"></td>
+                        </tr>
+                        <tr>
+                            <th>备注</th>
+                            <td th:text="${drone.remarks}"></td>
+                        </tr>
+                        <tr>
+                            <th>创建时间</th>
+                            <td th:text="${drone.createTime}"></td>
+                        </tr>
+                        <tr>
+                            <th>更新时间</th>
+                            <td th:text="${drone.updateTime}"></td>
+                        </tr>
+                    </table>
+                    <div class="text-center">
+                        <a class="btn btn-primary" th:href="@{/drones/edit/{id}(id=${drone.id})}">编辑</a>
+                        <a href="/drones/list" class="btn btn-default">返回列表</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.bootcss.com/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://cdn.bootcss.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</body>
+</html>
